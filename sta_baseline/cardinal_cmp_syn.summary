@@ -1,0 +1,4 @@
+clock_period_ns  15.000000
+worst_slack_ns   0.000149
+startpoint       cpu0/id_ex_rB_data_reg_59_/CLK
+endpoint         cpu0/ex_wb_calc_result_reg_63_/D
