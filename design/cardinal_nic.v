@@ -49,34 +49,24 @@
 ////////////////////////////////////////////////////////////////////////////
 
 module cardinal_nic (
-    input         clk,          // rising-edge clock
-    input         reset,        // synchronous, active high
+    input  wire        clk,          // rising-edge clock
+    input  wire        reset,        // synchronous, active high
     // processor side
-    input  [0:1]  addr,         // register select (Table 2)
-    input  [0:63] d_in,         // packet from the processor
-    output [0:63] d_out,        // register content to the processor
-    input         nicEn,        // NIC enable
-    input         nicWrEn,      // NIC write enable
+    input  wire [0:1]  addr,         // register select (Table 2)
+    input  wire [0:63] d_in,         // packet from the processor
+    output reg  [0:63] d_out,        // register content to the processor
+    input  wire        nicEn,        // NIC enable
+    input  wire        nicWrEn,      // NIC write enable
     // router side, network input channel (router -> processor)
-    input         net_si,       // router sends a packet
-    output        net_ri,       // input channel buffer is empty
-    input  [0:63] net_di,       // packet from the router
+    input  wire        net_si,       // router sends a packet
+    output wire        net_ri,       // input channel buffer is empty
+    input  wire [0:63] net_di,       // packet from the router
     // router side, network output channel (processor -> router)
-    output        net_so,       // NIC sends a packet
-    input         net_ro,       // router can accept a packet
-    output [0:63] net_do,       // packet to the router
-    input         net_polarity  // polarity of the connected router
+    output wire        net_so,       // NIC sends a packet
+    input  wire        net_ro,       // router can accept a packet
+    output wire [0:63] net_do,       // packet to the router
+    input  wire        net_polarity  // polarity of the connected router
 );
-
-wire clk, reset;
-wire [0:1] addr;
-wire [0:63] d_in;        
-reg [0:63] d_out;
-wire nicEn, nicWrEn;
-wire net_si, net_ri;      
-wire [0:63] net_di;
-wire net_so, net_ro, net_polarity;
-wire [0:63] net_do;
 
 /*=============================================
     Internal Buffers & Status Registers
