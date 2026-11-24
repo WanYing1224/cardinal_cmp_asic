@@ -44,6 +44,15 @@ Thumbs.db
 *.tar
 doc/
 *.pdf
+netlist/*.syn.v
+netlist/*.ddc
+netlist/*.sdf
+netlist/*.sdf.X
+pnr/*.vo.v
+pnr/*.enc*
+pnr/*.gds
+pnr/*.sdf
+pnr/*.sdf.X
 
 # TA Provided files
 *.csh
