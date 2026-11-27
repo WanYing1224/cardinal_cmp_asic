@@ -111,11 +111,19 @@ proc apply_constraints {period io_delay latency} {
     set_clock_latency $latency [get_clocks clk]
     set_input_delay  $io_delay -clock clk [remove_from_collection [all_inputs] $clk_port]
     set_output_delay $io_delay -clock clk [all_outputs]
+    # clock_period_ns = 11ns
+    set_clock_uncertainty -setup 0.05 [get_clocks clk]
+    # sets the target maximum cell area to 0.0 um^2 -> must cause timing violated
+    set_max_area 0
     # Design rules (the library defines no max_transition): without them
     # the netlist keeps nets with hundreds of loads, which become very slow
     # once Innovus adds the wires.
     if {$::max_transition > 0} { set_max_transition $::max_transition [current_design] }
     if {$::max_fanout > 0}     { set_max_fanout     $::max_fanout     [current_design] }
+}
+
+proc run_compile_flow {cmd} {
+    eval $cmd
 }
 
 redirect -file report/${design_name}.check_design {check_design}
@@ -132,7 +140,7 @@ if {$strategy eq "bottomup"} {
     current_design cardinal_cpu
     link
     apply_constraints $clock_period $io_delay $clk_latency
-    eval $compile_cmd
+    run_compile_flow $compile_cmd
     redirect -file report/cardinal_cpu.timing {report_timing -max_paths 5}
     redirect -file report/cardinal_cpu.area   {report_area}
     set_dont_touch [get_designs cardinal_cpu] true
@@ -142,7 +150,7 @@ if {$strategy eq "bottomup"} {
     current_design cardinal_nic
     link
     apply_constraints $clock_period $io_delay $clk_latency
-    eval $compile_cmd
+    run_compile_flow $compile_cmd
     set_dont_touch [get_designs cardinal_nic] true
     echo "PHASE4 SYN: cardinal_nic done after [expr {[clock seconds] - $t0}] s"
 
@@ -150,13 +158,13 @@ if {$strategy eq "bottomup"} {
     current_design $design_name
     link
     apply_constraints $clock_period $io_delay $clk_latency
-    eval $compile_cmd
+    run_compile_flow $compile_cmd
 } else {
     current_design $design_name
     uniquify
     link
     apply_constraints $clock_period $io_delay $clk_latency
-    eval $compile_cmd
+    run_compile_flow $compile_cmd
 }
 echo "PHASE4 SYN: compile done after [expr {[clock seconds] - $t0}] s"
 
