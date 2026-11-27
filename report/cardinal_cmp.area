@@ -1,0 +1,30 @@
+ 
+****************************************
+Report : area
+Design : cardinal_cmp
+Version: Y-2026.03
+Date   : Thu Nov 26 14:46:20 2026
+****************************************
+
+Library(s) Used:
+
+    gscl45nm (File: /tools/PDK/NCSU45PDK/FreePDK45/osu_soc/lib/files/gscl45nm.db)
+
+Number of ports:                        20322
+Number of nets:                       3217560
+Number of cells:                      3166930
+Number of combinational cells:        3110066
+Number of sequential cells:             56719
+Number of macros/black boxes:               0
+Number of buf/inv:                     769238
+Number of references:                      46
+
+Combinational area:            7603671.223858
+Buf/Inv area:                  1192691.200961
+Noncombinational area:          452509.843861
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (No wire load specified)
+
+Total cell area:               8056181.067718
+Total area:                 undefined
+1

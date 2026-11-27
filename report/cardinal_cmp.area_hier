@@ -1,0 +1,107 @@
+ 
+****************************************
+Report : area
+Design : cardinal_cmp
+Version: Y-2026.03
+Date   : Thu Nov 26 14:46:22 2026
+****************************************
+
+Library(s) Used:
+
+    gscl45nm (File: /tools/PDK/NCSU45PDK/FreePDK45/osu_soc/lib/files/gscl45nm.db)
+
+Number of ports:                        20322
+Number of nets:                       3217560
+Number of cells:                      3166930
+Number of combinational cells:        3110066
+Number of sequential cells:             56719
+Number of macros/black boxes:               0
+Number of buf/inv:                     769238
+Number of references:                      46
+
+Combinational area:            7603671.223858
+Buf/Inv area:                  1192691.200961
+Noncombinational area:          452509.843861
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (No wire load specified)
+
+Total cell area:               8056181.067718
+Total area:                 undefined
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area                Local cell area
+                                  ---------------------  --------------------------------- 
+Hierarchical cell                 Absolute      Percent  Combi-        Noncombi-    Black-
+                                  Total         Total    national      national     boxes   Design
+--------------------------------  ------------  -------  ------------  -----------  ------  ----------------
+cardinal_cmp                      8056181.0677    100.0   148852.1031  135938.8429  0.0000  cardinal_cmp
+cpu0                               483326.9001      6.0   396664.5547    2409.3861  0.0000  cardinal_cpu_15
+cpu0/u_alu                          47948.8504      0.6    47948.8504       0.0000  0.0000  alu_15
+cpu0/u_regfile                      36304.1088      0.5    20475.5588   15828.5500  0.0000  register_file_15
+cpu1                               483326.9001      6.0   396664.5547    2409.3861  0.0000  cardinal_cpu_14
+cpu1/u_alu                          47948.8504      0.6    47948.8504       0.0000  0.0000  alu_14
+cpu1/u_regfile                      36304.1088      0.5    20475.5588   15828.5500  0.0000  register_file_14
+cpu10                              483326.9001      6.0   396664.5547    2409.3861  0.0000  cardinal_cpu_5
+cpu10/u_alu                         47948.8504      0.6    47948.8504       0.0000  0.0000  alu_5
+cpu10/u_regfile                     36304.1088      0.5    20475.5588   15828.5500  0.0000  register_file_5
+cpu11                              483326.9001      6.0   396664.5547    2409.3861  0.0000  cardinal_cpu_4
+cpu11/u_alu                         47948.8504      0.6    47948.8504       0.0000  0.0000  alu_4
+cpu11/u_regfile                     36304.1088      0.5    20475.5588   15828.5500  0.0000  register_file_4
+cpu12                              483326.9001      6.0   396664.5547    2409.3861  0.0000  cardinal_cpu_3
+cpu12/u_alu                         47948.8504      0.6    47948.8504       0.0000  0.0000  alu_3
+cpu12/u_regfile                     36304.1088      0.5    20475.5588   15828.5500  0.0000  register_file_3
+cpu13                              483326.9001      6.0   396664.5547    2409.3861  0.0000  cardinal_cpu_2
+cpu13/u_alu                         47948.8504      0.6    47948.8504       0.0000  0.0000  alu_2
+cpu13/u_regfile                     36304.1088      0.5    20475.5588   15828.5500  0.0000  register_file_2
+cpu14                              483326.9001      6.0   396664.5547    2409.3861  0.0000  cardinal_cpu_1
+cpu14/u_alu                         47948.8504      0.6    47948.8504       0.0000  0.0000  alu_1
+cpu14/u_regfile                     36304.1088      0.5    20475.5588   15828.5500  0.0000  register_file_1
+cpu15                              483326.9001      6.0   396664.5547    2409.3861  0.0000  cardinal_cpu_0
+cpu15/u_alu                         47948.8504      0.6    47948.8504       0.0000  0.0000  alu_0
+cpu15/u_regfile                     36304.1088      0.5    20475.5588   15828.5500  0.0000  register_file_0
+cpu2                               483326.9001      6.0   396664.5547    2409.3861  0.0000  cardinal_cpu_13
+cpu2/u_alu                          47948.8504      0.6    47948.8504       0.0000  0.0000  alu_13
+cpu2/u_regfile                      36304.1088      0.5    20475.5588   15828.5500  0.0000  register_file_13
+cpu3                               483326.9001      6.0   396664.5547    2409.3861  0.0000  cardinal_cpu_12
+cpu3/u_alu                          47948.8504      0.6    47948.8504       0.0000  0.0000  alu_12
+cpu3/u_regfile                      36304.1088      0.5    20475.5588   15828.5500  0.0000  register_file_12
+cpu4                               483326.9001      6.0   396664.5547    2409.3861  0.0000  cardinal_cpu_11
+cpu4/u_alu                          47948.8504      0.6    47948.8504       0.0000  0.0000  alu_11
+cpu4/u_regfile                      36304.1088      0.5    20475.5588   15828.5500  0.0000  register_file_11
+cpu5                               483326.9001      6.0   396664.5547    2409.3861  0.0000  cardinal_cpu_10
+cpu5/u_alu                          47948.8504      0.6    47948.8504       0.0000  0.0000  alu_10
+cpu5/u_regfile                      36304.1088      0.5    20475.5588   15828.5500  0.0000  register_file_10
+cpu6                               483326.9001      6.0   396664.5547    2409.3861  0.0000  cardinal_cpu_9
+cpu6/u_alu                          47948.8504      0.6    47948.8504       0.0000  0.0000  alu_9
+cpu6/u_regfile                      36304.1088      0.5    20475.5588   15828.5500  0.0000  register_file_9
+cpu7                               483326.9001      6.0   396664.5547    2409.3861  0.0000  cardinal_cpu_8
+cpu7/u_alu                          47948.8504      0.6    47948.8504       0.0000  0.0000  alu_8
+cpu7/u_regfile                      36304.1088      0.5    20475.5588   15828.5500  0.0000  register_file_8
+cpu8                               483326.9001      6.0   396664.5547    2409.3861  0.0000  cardinal_cpu_7
+cpu8/u_alu                          47948.8504      0.6    47948.8504       0.0000  0.0000  alu_7
+cpu8/u_regfile                      36304.1088      0.5    20475.5588   15828.5500  0.0000  register_file_7
+cpu9                               483326.9001      6.0   396664.5547    2409.3861  0.0000  cardinal_cpu_6
+cpu9/u_alu                          47948.8504      0.6    47948.8504       0.0000  0.0000  alu_6
+cpu9/u_regfile                      36304.1088      0.5    20475.5588   15828.5500  0.0000  register_file_6
+nic0                                 2384.9826      0.0      837.2312    1547.7514  0.0000  cardinal_nic_15
+nic1                                 2384.9826      0.0      837.2312    1547.7514  0.0000  cardinal_nic_14
+nic10                                2384.9826      0.0      837.2312    1547.7514  0.0000  cardinal_nic_5
+nic11                                2384.9826      0.0      837.2312    1547.7514  0.0000  cardinal_nic_4
+nic12                                2384.9826      0.0      837.2312    1547.7514  0.0000  cardinal_nic_3
+nic13                                2384.9826      0.0      837.2312    1547.7514  0.0000  cardinal_nic_2
+nic14                                2384.9826      0.0      837.2312    1547.7514  0.0000  cardinal_nic_1
+nic15                                2384.9826      0.0      837.2312    1547.7514  0.0000  cardinal_nic_0
+nic2                                 2384.9826      0.0      837.2312    1547.7514  0.0000  cardinal_nic_13
+nic3                                 2384.9826      0.0      837.2312    1547.7514  0.0000  cardinal_nic_12
+nic4                                 2384.9826      0.0      837.2312    1547.7514  0.0000  cardinal_nic_11
+nic5                                 2384.9826      0.0      837.2312    1547.7514  0.0000  cardinal_nic_10
+nic6                                 2384.9826      0.0      837.2312    1547.7514  0.0000  cardinal_nic_9
+nic7                                 2384.9826      0.0      837.2312    1547.7514  0.0000  cardinal_nic_8
+nic8                                 2384.9826      0.0      837.2312    1547.7514  0.0000  cardinal_nic_7
+nic9                                 2384.9826      0.0      837.2312    1547.7514  0.0000  cardinal_nic_6
+--------------------------------  ------------  -------  ------------  -----------  ------  ----------------
+Total                                                    7603671.2239  452509.8439  0.0000
+
+1
