@@ -1,0 +1,254 @@
+                          CONFORMAL (R)
+                   Version 25.20-p100 (12-Nov-2025) (64 bit executable)
+   Copyright (c) Cadence Design Systems, Inc., 1997-2025. All Rights Reserved
+
+
+This program is proprietary and confidential information belonging to
+Cadence Design Systems, Inc., and may be used and disclosed only as authorized
+in a license agreement controlling such use and disclosure.
+
+// Warning: This version is 381 days old. You can download the latest version from http://downloads.cadence.com.
+
+// Command: set dw definition -builtin_only
+CPU time     : 0.16    seconds
+Elapse time  : 0       seconds
+Memory usage : 133.09  M bytes
+// Command: read library /tools/PDK/NCSU45PDK/FreePDK45/osu_soc/lib/files/gscl45nm.lib -liberty -both
+// Parsing file /tools/PDK/NCSU45PDK/FreePDK45/osu_soc/lib/files/gscl45nm.lib ...
+// Note: Read Liberty library successfully
+// Command: read design ./design/*.v -verilog -golden -root cardinal_cpu
+// Parsing file ./design/alu.v ...
+// Parsing file ./design/cardinal_cmp.v ...
+// Parsing file ./design/cardinal_cpu.v ...
+// Parsing file ./design/cardinal_nic.v ...
+// Parsing file ./design/control_decoder.v ...
+// Parsing file ./design/gold_mesh_4x4.v ...
+// Parsing file ./design/hazard_unit.v ...
+// Parsing file ./design/register_file.v ...
+// Parsing file ./design/router_input_ctrl.v ...
+// Parsing file ./design/router_node.v ...
+// Parsing file ./design/router_output_ctrl.v ...
+// Parsing file ./design/sfu.v ...
+// Golden root module is set to 'cardinal_cpu'
+// Warning: (RTL1.5a) Assignment with RHS bit width is greater than LHS bit width (occurrence:5)
+// Warning: (RTL1.5b) Potential loss of RHS msb or carry-out bit (occurrence:35)
+// Warning: (RTL1.9c) Parameter bit width is sufficient to hold RHS value but does not match RHS bit width (occurrence:16)
+// Note: (RTL1.9h) Parameter declaration with no type or range specification (occurrence:1)
+// Note: (RTL5.5a) Default case item with non-X assignment(s) (occurrence:21)
+// Note: (RTL5.6) Case statement with no default (occurrence:10)
+// Note: (RTL5.7) Default case item with inconsistent assignment(s). (occurrence:2)
+// Warning: (RTL6.3) X created when divisor equals to zero (occurrence:16)
+// Warning: (RTL7.11b) Unsigned reference with index/part selection to a signed variable (occurrence:2)
+// Note: (RTL8.1) Multiple multipliers/dividers are in module/entity (occurrence:2)
+// Warning: (RTL8.3) Unreachable DFF/DLAT is removed (occurrence:32)
+// Warning: (RTL13.11) Bit-select or part-select expression of a genvar variable (occurrence:32)
+// Warning: (RTL14) Signal has input but it has no output (occurrence:257)
+// Warning: (RTL25) Non-automatic task/function (occurrence:4)
+// Warning: (HRC3.10a) An input port is declared, but it is not completely used in the module (occurrence:1)
+// Warning: (HRC3.16) A wire is declared, but not used in the module (occurrence:1)
+// Note: Read VERILOG design successfully
+CPU time     : 0.61    seconds
+Elapse time  : 1       seconds
+Memory usage : 235.77  M bytes
+// Command: read design ./netlist/cardinal_cmp.syn.v -verilog -revised -root cardinal_cpu_0
+// Parsing file ./netlist/cardinal_cmp.syn.v ...
+// Revised root module is set to 'cardinal_cpu_0'
+// Warning: (RTL14) Signal has input but it has no output (occurrence:256)
+// Note: (HRC3.5b) Open output port connection is detected (occurrence:1530)
+// Warning: (HRC3.10a) An input port is declared, but it is not completely used in the module (occurrence:64)
+// Note: Read VERILOG design successfully
+CPU time     : 78.31   seconds
+Elapse time  : 80      seconds
+Memory usage : 1870.30 M bytes
+// Command: set flatten model -seq_constant -seq_redundant
+// Command: add instance equivalences /id_ex_rf_byte_wr_en_reg[0] /id_ex_rf_byte_wr_en_reg[2] -golden
+// Command: add instance equivalences /ex_wb_rf_byte_wr_en_reg[0] /ex_wb_rf_byte_wr_en_reg[2] -golden
+// Command: add instance equivalences /id_ex_rf_byte_wr_en_reg[1] /id_ex_rf_byte_wr_en_reg[3] -golden
+// Command: add instance equivalences /ex_wb_rf_byte_wr_en_reg[1] /ex_wb_rf_byte_wr_en_reg[3] -golden
+// Command: add instance equivalences /id_ex_rf_byte_wr_en_reg[4] /id_ex_rf_byte_wr_en_reg[6] -golden
+// Command: add instance equivalences /ex_wb_rf_byte_wr_en_reg[4] /ex_wb_rf_byte_wr_en_reg[6] -golden
+// Command: add instance equivalences /id_ex_rf_byte_wr_en_reg[5] /id_ex_rf_byte_wr_en_reg[7] -golden
+// Command: add instance equivalences /ex_wb_rf_byte_wr_en_reg[5] /ex_wb_rf_byte_wr_en_reg[7] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[0] /id_ex_store_data_reg[0] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[1] /id_ex_store_data_reg[1] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[2] /id_ex_store_data_reg[2] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[3] /id_ex_store_data_reg[3] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[4] /id_ex_store_data_reg[4] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[5] /id_ex_store_data_reg[5] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[6] /id_ex_store_data_reg[6] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[7] /id_ex_store_data_reg[7] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[8] /id_ex_store_data_reg[8] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[9] /id_ex_store_data_reg[9] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[10] /id_ex_store_data_reg[10] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[11] /id_ex_store_data_reg[11] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[12] /id_ex_store_data_reg[12] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[13] /id_ex_store_data_reg[13] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[14] /id_ex_store_data_reg[14] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[15] /id_ex_store_data_reg[15] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[16] /id_ex_store_data_reg[16] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[17] /id_ex_store_data_reg[17] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[18] /id_ex_store_data_reg[18] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[19] /id_ex_store_data_reg[19] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[20] /id_ex_store_data_reg[20] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[21] /id_ex_store_data_reg[21] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[22] /id_ex_store_data_reg[22] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[23] /id_ex_store_data_reg[23] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[24] /id_ex_store_data_reg[24] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[25] /id_ex_store_data_reg[25] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[26] /id_ex_store_data_reg[26] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[27] /id_ex_store_data_reg[27] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[28] /id_ex_store_data_reg[28] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[29] /id_ex_store_data_reg[29] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[30] /id_ex_store_data_reg[30] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[31] /id_ex_store_data_reg[31] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[32] /id_ex_store_data_reg[32] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[33] /id_ex_store_data_reg[33] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[34] /id_ex_store_data_reg[34] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[35] /id_ex_store_data_reg[35] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[36] /id_ex_store_data_reg[36] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[37] /id_ex_store_data_reg[37] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[38] /id_ex_store_data_reg[38] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[39] /id_ex_store_data_reg[39] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[40] /id_ex_store_data_reg[40] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[41] /id_ex_store_data_reg[41] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[42] /id_ex_store_data_reg[42] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[43] /id_ex_store_data_reg[43] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[44] /id_ex_store_data_reg[44] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[45] /id_ex_store_data_reg[45] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[46] /id_ex_store_data_reg[46] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[47] /id_ex_store_data_reg[47] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[48] /id_ex_store_data_reg[48] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[49] /id_ex_store_data_reg[49] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[50] /id_ex_store_data_reg[50] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[51] /id_ex_store_data_reg[51] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[52] /id_ex_store_data_reg[52] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[53] /id_ex_store_data_reg[53] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[54] /id_ex_store_data_reg[54] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[55] /id_ex_store_data_reg[55] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[56] /id_ex_store_data_reg[56] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[57] /id_ex_store_data_reg[57] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[58] /id_ex_store_data_reg[58] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[59] /id_ex_store_data_reg[59] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[60] /id_ex_store_data_reg[60] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[61] /id_ex_store_data_reg[61] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[62] /id_ex_store_data_reg[62] -golden
+// Command: add instance equivalences /id_ex_rB_data_reg[63] /id_ex_store_data_reg[63] -golden
+// Command: add instance equivalences /id_ex_dmem_read_reg /id_ex_wb_src_sel_reg -golden
+// Command: add instance equivalences /id_ex_imm_reg[8] /id_ex_ww_reg[0] -golden
+// Command: add instance equivalences /id_ex_imm_reg[9] /id_ex_ww_reg[1] -golden
+// Command: set system mode lec
+// Processing Golden ...
+// Modeling Golden ...
+// Warning: (F34) Converted 320 X assignment(s) as don't care(s)
+// Merged 75 DFF/DLAT(s) due to added instance equivalences
+// Processing Revised ...
+// Modeling Revised ...
+// Balanced modeling (auto) mapped 4572 out of 4711 DFF/DLATs
+// (F18) Converted 64 DFF/DLAT(s) in (G) to ZERO/ONE
+CPU time     : 81.94   seconds
+Elapse time  : 83      seconds
+Memory usage : 2018.75 M bytes
+// Warning: Golden and Revised have different numbers of key points:
+// Golden  key points = 2785
+// Revised key points = 2646
+// Mapping key points ...
+================================================================================
+Mapped points: SYSTEM class
+--------------------------------------------------------------------------------
+Mapped points     PI     PO     DFF       Total   
+--------------------------------------------------------------------------------
+Golden            162    198    2286      2646    
+--------------------------------------------------------------------------------
+Revised           162    198    2286      2646    
+================================================================================
+// Note: A key point group is counted as one key point
+// Golden has 75 key point groups
+Unmapped points:
+================================================================================
+Golden:
+--------------------------------------------------------------------------------
+Unmapped points   DFF       Total   
+--------------------------------------------------------------------------------
+Unreachable       64        64      
+================================================================================
+CPU time     : 82.44   seconds
+Elapse time  : 84      seconds
+Memory usage : 2020.90 M bytes
+// Command: report unmapped points -summary
+================================================================================
+Golden:
+--------------------------------------------------------------------------------
+Unmapped points   DFF       Total   
+--------------------------------------------------------------------------------
+Unreachable       64        64      
+================================================================================
+// Command: add compared points -all
+// 2484 compared points added to compare list
+// Command: compare -effort light -threads 8
+================================================================================
+Compared points      PO     DFF       Total   
+--------------------------------------------------------------------------------
+Equivalent           198    2221      2419    
+--------------------------------------------------------------------------------
+Abort                0      65        65      
+================================================================================
+Compare results of instance/output/pin equivalences and/or sequential merge      
+================================================================================
+Compared points      DFF       Total   
+--------------------------------------------------------------------------------
+Equivalent           75        75      
+================================================================================
+CPU time     : 628.51  seconds
+Elapse time  : 587     seconds
+Memory usage : 2024.01 M bytes
+// Command: report compare data -summary
+================================================================================
+Compared points      PO     DFF       Total   
+--------------------------------------------------------------------------------
+Equivalent           198    2221      2419    
+--------------------------------------------------------------------------------
+Abort                0      65        65      
+================================================================================
+Compare results of instance/output/pin equivalences and/or sequential merge      
+================================================================================
+Compared points      DFF       Total   
+--------------------------------------------------------------------------------
+Equivalent           75        75      
+================================================================================
+// Command: report compare data -class nonequivalent
+0 Non-equivalent point(s) reported
+0 compared point(s) reported
+================================================================================
+Compared points      PO     DFF       Total   
+--------------------------------------------------------------------------------
+Equivalent           198    2221      2419    
+--------------------------------------------------------------------------------
+Abort                0      65        65      
+================================================================================
+0 Non-equivalent point(s) reported
+0 compared point(s) reported
+Compare results of instance/output/pin equivalences and/or sequential merge      
+================================================================================
+Compared points      DFF       Total   
+--------------------------------------------------------------------------------
+Equivalent           75        75      
+================================================================================
+// Command: report verification
+================================================================================
+                            Verification Report
+--------------------------------------------------------------------------------
+Category                                                                  Count
+--------------------------------------------------------------------------------
+1. Non-standard modeling options used:                                      0
+--------------------------------------------------------------------------------
+2. Incomplete verification:                                                 0
+--------------------------------------------------------------------------------
+3. User modification to design:                                             0
+--------------------------------------------------------------------------------
+4. Conformal Constraint Designer clock domain crossing checks recommended:  0
+--------------------------------------------------------------------------------
+5. Design ambiguity:                                                        0
+--------------------------------------------------------------------------------
+6. Compare Results:                                                       ABORT
+================================================================================
+// Command: exit -force

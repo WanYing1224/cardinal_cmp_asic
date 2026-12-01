@@ -48,6 +48,7 @@ netlist/*.syn.v
 netlist/*.ddc
 netlist/*.sdf
 netlist/*.sdf.X
+lec/*.syn_err.v
 pnr/*.vo.v
 pnr/*.enc*
 pnr/*.gds
