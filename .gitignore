@@ -44,16 +44,35 @@ Thumbs.db
 *.tar
 doc/
 *.pdf
+
+# Stale NFS files
+.nfs*
+pnr/.nfs*
+
+# netlist and lec folder
 netlist/*.syn.v
 netlist/*.ddc
 netlist/*.sdf
 netlist/*.sdf.X
 lec/*.syn_err.v
-pnr/*.vo.v
-pnr/*.enc*
+
+# Innovus / P&R scratch and helper files
+pnr/.metrics
+pnr/innovus.cmd
+pnr/innovus.logv
+pnr/ccopt.spec
+pnr/Default.view
+pnr/cardinal_cmp.gatecount
+pnr/*.enc
+pnr/*.enc.dat/
 pnr/*.gds
 pnr/*.sdf
-pnr/*.sdf.X
+
+# Voltus generated files
+voltus_clocks.txt
+voltus_ports.txt
+voltus_power_analysis_mode.option
 
 # TA Provided files
 *.csh
+pnr/cardinal_cmp.vo.v

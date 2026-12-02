@@ -1,0 +1,37 @@
+=================================================================
+Cardinal CMP Place-and-Route Summary (pnr/pnrReport_summary.txt)
+=================================================================
+
+1. Run Configuration
+- Design: cardinal_cmp
+- Final PNR_PERIOD: 75 ns (tuned from 11 ns after initial pre-CTS placement showed -62.864 ns WNS and 1,024 setup violating paths; PNR_PERIOD=75 achieved 0 pre-CTS setup violations)
+- Core Utilization (PNR_UTIL): 0.60 (60% target in floorPlan; effective utilization / core density 57.555%, standard-cell area 6,967,204.804 um^2 / core area 12,105,387.008 um^2)
+- Instances / Nets: 2,996,847 standard cells (0 hard macros), 3,034,256 total nets (3,031,154 signal nets, 2 special nets), total routed wire length 55,715,053.7909 um (18.3620 um average net length)
+
+2. Timing & Clock Tree Summary
+- Pre-CTS Setup (PNR_PERIOD=75): WNS = 30.780 ns, TNS = 0.000 ns, 0 violating paths (58,543 total / 56,719 reg2reg)
+- Post-CTS Setup: WNS = 29.051 ns, TNS = 0.000 ns, 0 violating paths
+- Post-CTS Hold: WNS = 0.081 ns, TNS = 0.000 ns, 0 violating paths
+- Post-Route Setup: WNS = 26.326 ns, TNS = 0.000 ns, 0 violating paths
+- Clock Tree (clk): 10,725 clock cells (inverters), source-sink insertion delay 1.093 ns to 1.161 ns (avg 1.124 ns), skew 0.068 ns
+
+3. DRC & Connectivity Status
+- DRC (verify_drc -> pnr/cardinal_cmp.drc.rpt): 0 DRC violations ("No DRC violations were found")
+- Connectivity (verifyConnectivity -> pnr/cardinal_cmp.conn.rpt): 0 open/short/floating pin errors; 2 informational dangling wire items (IMPVFC-94) on metal1 for net gnd at (3500.940, 2413.570) and net vdd at (3500.940, 2139.400)
+- Routing Overflow: 0.00% H and 0.00% V
+
+4. Power Summary (pnr/cardinal_cmp_pnr.power, sequential/PI activity = 0.20)
+- Internal Power: 143.46057108 mW (43.5023%)
+- Switching Power: 159.94580102 mW (48.5012%)
+- Leakage Power: 26.37054263 mW (7.9965%)
+- Total Power: 329.77691473 mW
+
+5. Script / Testbench Modifications & Post-Route Simulation
+- Script / Testbench Modifications: [Record any edits to scripts or testbenches, or note none required beyond PNR_PERIOD=75 and PNR_UTIL=0.60]
+- Post-Route Simulation (make test_pnr): [Record report/pnr_sim.log status if run, or note not run]
+
+6. Anomalies & Observations
+- IMPOPT-801 non-fatal message in Innovus log because optional Genus executable was not in PATH; P&R and saveDesign completed cleanly.
+- Post-route DRV counts in timeDesign: max_cap reported on 1,604,244 nets/terms (worst -0.106), max_tran on 6 nets / 122 terms (worst -0.074), and CCOpt reported 114 clock tree pins with slew violations, with 0 setup/hold path violations and 0 DRC violations.
+- summaryReport.rpt lists 256 floating IO names (node0_addr_out[15:0] through node15_addr_out[15:0]) and 2,524 no-driven nets (such as unused byte write-enable/NIC bus bits and FE_RN_* nets).
+- Stale .nfs* files observed in pnr/ from earlier session; exclude pnr/*.enc*, pnr/*.gds, and pnr/*.sdf from the final submission zip.
