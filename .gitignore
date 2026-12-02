@@ -67,6 +67,7 @@ pnr/*.enc
 pnr/*.enc.dat/
 pnr/*.gds
 pnr/*.sdf
+pnr/cardinal_cmp.vo.v
 
 # Voltus generated files
 voltus_clocks.txt
@@ -75,4 +76,3 @@ voltus_power_analysis_mode.option
 
 # TA Provided files
 *.csh
-pnr/cardinal_cmp.vo.v
