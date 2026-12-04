@@ -1,84 +1,77 @@
 ================================================================================
-EE577B Phase 4: Logic Equivalence Checking (LEC) Summary (lec/lec_report1.txt)
-Design: cardinal_cmp (16 CPUs, 16 NICs, 4x4 Mesh)
-Reference (Golden): RTL (design/*.v)
-Implementation (Revised): Synthesized Gate-Level Netlist (netlist/cardinal_cmp.syn.v)
-Tool: Cadence Conformal LEC 25.20
+EE577B Phase 4: Logic Equivalence Checking summary (lec/lec_report1.txt)
+Design: cardinal_cmp (16 CPUs, 16 NICs, 4x4 mesh)
+Golden: RTL design/*.v      Revised: netlist/cardinal_cmp.syn.v
+Tool: Cadence Conformal 25.2 (lec -L), dofile scripts/lec_cardinal_cmp.do
 ================================================================================
 
-1. Overall Comparison Summary
------------------------------
-- Primary Outputs (PO): 2,080 mapped, 0 non-equivalent (all top-level chip
-  memory and control outputs match).
-- Processors (16 x cardinal_cpu) and NICs (16 x cardinal_nic): 0 non-equivalent
-  points after resolving instance-grouping mappings via `add instance
-  equivalences` in `scripts/lec_cardinal_cmp.do`.
-- Internal 4x4 Mesh (/mesh/*): 3,284 internal DFF points reported as
-  non-equivalent on their [DATA] next-state cones (specifically buffer status/
-  data registers `buf_*_full_reg`, `buf_*_reg` and arbiter state registers
-  `priority_*_reg` inside `router_node` instances).
-- Unmapped / Aborted Points:
-  * Unreachable DFFs converted during modeling: 5,281 (Golden).
-  * Not-mapped DFFs: 1,200 (Golden).
-  * Any aborted points under `compare -effort light -threads 8` correspond to
-    complex 64-bit arithmetic cones (multiplier, divider, square-root units
-    in the ALU and downstream forwarding/branch/PC logic), which are expected
-    under light-effort comparison per the Phase 4 guidelines.
+1. Result
+---------
+  Equivalent        57,533  (2,080 primary outputs, 55,453 flip-flops)
+  Non-equivalent         0
+  Abort              1,127  (flip-flops only, listed below)
+  Instance equivalences / sequential merge: 1,200 equivalent (CPU pipeline
+  registers merged by compile_ultra, see the dofile).
 
-2. Debugging & Root-Cause Analysis of the 3,284 /mesh/ Non-Equivalent DFFs
---------------------------------------------------------------------------
-To isolate and diagnose the 3,284 non-equivalent flip-flops inside `/mesh/`,
-the following step-by-step investigation was performed:
+Pass 1 (mesh and NICs, default effort): 20,004 points, all equivalent.
+Pass 2 (everything else, -effort light): the rest; no non-equivalent point.
 
-Step 1: Hierarchy Isolation & Key-Point Inspection
-- Inspected `report compare data -class nonequivalent` and verified that 100%
-  of the non-equivalent points reside strictly inside `/mesh/` (`gold_mesh_4x4`
-  -> `router_node` -> `router_input_ctrl` / `router_output_ctrl`).
-- Confirmed that every non-equivalent point is already mapped 1-to-1 between
-  Golden RTL (`DFF`) and Revised netlist (`DFFPOSX1/U$1`), e.g.:
-    (G) /mesh/ROW[0].COL[0].u_router_node/u_in_pe/buf_odd_full_reg
-    (R) /mesh_ROW_0__COL_0__u_router_node_u_in_pe_buf_odd_full_reg/U$1
-- Confirmed that the mismatch occurs on the `[DATA]` input logic cone of these
-  mapped registers rather than missing registers, clock/reset polarity, or
-  unmapped key points.
+2. Aborted points (not errors)
+------------------------------
+  1,024  /cpuN/ex_wb_calc_result_reg[0:63]   (16 CPUs x 64 bits)
+     94  /cpuN/id_ex_rB_data_reg             (forwarding / branch logic)
+      6  /cpuN/pc_reg                        (branch target through forwarding)
+      3  /cpuN/id_ex_rA_data_reg
+Their logic cones contain the 64-bit divider, square root and multipliers
+of the ALU/SFU, which Conformal cannot prove at light effort; the ALU result
+register aborts, and the registers fed through the forwarding and branch
+logic abort with it. This is the expected result of the handout.
 
-Step 2: Testing Conformal Flattening, Merging, and Phase Options
-- Tested targeted single-register comparisons on `buf_odd_full_reg` using
-  Conformal options including `-seq_constant`, `-seq_redundant`, `-seq_merge`,
-  `set mapping method -phase`, `-seq_constant_effort high`, and
-  `-seq_constant_feedback`.
-- None of these options altered the `[DATA]` cone comparison outcome, confirming
-  that the discrepancy is not caused by unmerged flip-flops or single-register
-  phase inversion.
+3. Non-equivalent points that were debugged (first run: 3,284)
+--------------------------------------------------------------
+The first run reported 3,284 non-equivalent flip-flops, all in /mesh/
+(router buffers: buf_*_reg, buf_*_full_reg, priority_*_reg), none in the CPUs
+or NICs. They were NOT a logic error:
 
-Step 3: Detailed Gate-Cone & Sequential-Constant Diagnosis
-- Ran `diagnose -verbose` and `analyze nonequivalent -verbose -golden` on
-  `/mesh/ROW[0].COL[0].u_router_node/u_in_pe/buf_odd_full_reg`.
-- Conformal identified the root cause as:
-    `Sequential constant. (Occurrence: 1)`
-- Specifically, Conformal's sequential reachability/constant analysis found
-  `Constant 0` sequential registers in adjacent/coupled router submodules
-  affecting the `[DATA]` logic cone:
-  * Unused boundary-tied input ports at mesh edges (e.g., `BORDER_LEFT` at
-    `ROW[0].COL[0]`, where `left_si = 0`, `left_di = 0`, `left_ro = 0`, causing
-    `u_in_left/buf_even_reg` and `u_in_left/buf_odd_full_reg` to evaluate to
-    Constant 0).
-  * Arbiter priority registers (`u_out_down/priority_*_reg`,
-    `u_out_right/priority_*_reg`) whose bits remain Constant 0 under
-    reachability analysis.
-- During synthesis (`scripts/cardinal_cmp.tcl`), `compile_seqmap_propagate_constants`
-  was set to `false` (due to the absence of tie cells in `gscl45nm.db`), and
-  Design Compiler optimized/shared combinational logic across `router_node`,
-  `router_input_ctrl`, and `router_output_ctrl` boundaries (sharing `reset`,
-  `polarity`, handshake, and buffer-full cones). As a result, the internal DFF
-  `[DATA]` cones in the synthesized netlist are structurally restructured around
-  those sequential constants compared to the unflattened Golden RTL cones.
+ a. Reproduction. Synthesizing the mesh alone with the same Design Compiler
+    settings (compile_ultra, 11 ns) gave exactly the same 3,284 points, and a
+    single synthesized router gave 132 (interior) in seconds, so the problem
+    is inside router_node/router_*_ctrl, not in the chip integration.
+ b. Conformal options did not help: -seq_constant_effort high,
+    -seq_constant_feedback, -seq_constant_x_to 0, -preserve_seq_constant,
+    set mapping method -phase, merging the 16 polarity flops (Design
+    Compiler shares one router's polarity flop between routers).
+ c. Simulation. RTL and netlist routers give identical outputs over 40,000
+    random cycles from reset. Forcing random states into the flops of both
+    models and comparing the next state reproduced exactly the Conformal
+    mismatch set, and showed that they only occur when a flop that is always
+    0 after reset holds a 1: for example the priority register of an output
+    controller with two candidate inputs (u_out_right holds 000 or 001 only,
+    bits [2:1] are never 1), and the input buffers of a router on the mesh
+    edge, whose inputs are tied to 0. With those flops held at 0, 20,000
+    random states gave no mismatch.
+ d. Cause. Design Compiler uses these reachable-state invariants (it
+    removes or simplifies those flops); Conformal does not derive them from
+    the reset state and compares the two circuits in states that never occur.
+ e. Fix (scripts/lec_cardinal_cmp.do, section "Router state invariants",
+    before "set system mode lec"): add instance constraints 0 on
+      - all flops (flags and data) of an input controller that has no
+        neighbour (mesh edge), golden and revised side;
+      - the bits of each output controller's priority register that are 0 in
+        every priority value reachable from reset (computed per router and
+        output by tools/lec_priority_reach.py from the arbiter of
+        router_output_ctrl.v and the candidate inputs of router_node.v).
+    2,248 golden and 139 revised constraints (the other flops were removed
+    by Design Compiler). Result: 0 non-equivalent.
+ f. These constraints are assumptions on the state, justified above (reset
+    clears the flops and their next-state logic cannot set them); they were
+    validated by simulation, not proven by Conformal.
 
-3. Functional Verification Confirmation
----------------------------------------
-- All 2,080 top-level Primary Outputs (POs), all 16 CPUs, and all 16 NICs are
-  100% equivalent between Golden RTL and Revised netlist.
-- Post-synthesis gate-level simulation with SDF back-annotation (`make test_syn`)
-  passes (`TEST PASSED`), confirming end-to-end functional equivalence of the
-  synthesized 4x4 mesh and CMP.
-================================================================================
+4. Functional confirmation
+--------------------------
+make test_syn (netlist + SDF) prints TEST PASSED for the sample program.
+
+5. Non-equivalence experiment (lec/lec_report2.txt)
+---------------------------------------------------
+lec/cardinal_cmp.syn_err.v has an INVX1 on node0_memEn (handout Figure 2);
+see lec_report2.txt: one non-equivalent point, the primary output node0_memEn.
