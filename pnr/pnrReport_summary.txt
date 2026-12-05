@@ -13,7 +13,7 @@ Cardinal CMP Place-and-Route Summary (pnr/pnrReport_summary.txt)
 - Post-CTS Setup: WNS = 29.051 ns, TNS = 0.000 ns, 0 violating paths
 - Post-CTS Hold: WNS = 0.081 ns, TNS = 0.000 ns, 0 violating paths
 - Post-Route Setup: WNS = 26.326 ns, TNS = 0.000 ns, 0 violating paths
-- Clock Tree (clk): 10,725 clock cells (inverters), source-sink insertion delay 1.093 ns to 1.161 ns (avg 1.124 ns), skew 0.068 ns
+- Clock Tree (clk): 10,725 clock cells (buffers), source-sink insertion delay 1.093 ns to 1.161 ns (avg 1.124 ns), skew 0.068 ns
 
 3. DRC & Connectivity Status
 - DRC (verify_drc -> pnr/cardinal_cmp.drc.rpt): 0 DRC violations ("No DRC violations were found")
@@ -27,8 +27,8 @@ Cardinal CMP Place-and-Route Summary (pnr/pnrReport_summary.txt)
 - Total Power: 329.77691473 mW
 
 5. Script / Testbench Modifications & Post-Route Simulation
-- Script / Testbench Modifications: [Record any edits to scripts or testbenches, or note none required beyond PNR_PERIOD=75 and PNR_UTIL=0.60]
-- Post-Route Simulation (make test_pnr): [Record report/pnr_sim.log status if run, or note not run]
+- Script / Testbench Modifications: No script or testbench edits beyond PNR_PERIOD=75 and PNR_UTIL=0.60.
+- Post-Route Simulation (make test_pnr): Not run (PNR_WRITE_SDF=0, to avoid writing the ~1 GB layout SDF).
 
 6. Anomalies & Observations
 - IMPOPT-801 non-fatal message in Innovus log because optional Genus executable was not in PATH; P&R and saveDesign completed cleanly.
