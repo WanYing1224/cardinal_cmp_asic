@@ -67,6 +67,14 @@ pnr/*.enc
 pnr/*.enc.dat/
 pnr/*.gds
 pnr/*.sdf
+pnr/restore.tcl
+pnr/.metrics
+pnr/innovus_gui.cmd*
+pnr/innovus_gui.log*
+pnr/innovus.cmd*
+pnr/innovus.log*
+pnr/innovus.stdout
+pnr/.nfs*
 pnr/cardinal_cmp.vo.v
 
 # Voltus generated files
