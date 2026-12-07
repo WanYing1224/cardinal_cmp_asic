@@ -1,0 +1,11 @@
+--- ../design/router_output_ctrl.v	2026-11-23 22:56:56.707032269 -0800
++++ rtl/C_fixed.v	2026-12-06 17:09:21.204091557 -0800
+@@ -56,7 +56,7 @@
+ reg [2:0] priority_even, priority_odd;
+ 
+ wire target_buf_empty = (polarity == 1'b0) ? !buf_even_full : !buf_odd_full;          // Check whether the destination buffer for this cycle can accept a packet
+-wire [2:0] current_priority = (polarity == 1'b0) ? priority_even : priority_odd;      // Select current VC priority (0 = A has priority, 1 = B has priority)
++wire [2:0] current_priority = PRIO_PE;      // Select current VC priority (0 = A has priority, 1 = B has priority)
+ 
+ always @(*) begin
+     grant_out_pe    = 1'b0;

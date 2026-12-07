@@ -1,0 +1,17 @@
+--- ../design/router_output_ctrl.v	2026-11-23 22:56:56.707032269 -0800
++++ rtl/D_rr_always.v	2026-12-06 17:09:21.207091532 -0800
+@@ -142,12 +142,12 @@
+     else begin
+         // Rotate priority strictly when contention occurs and a grant is issued
+         if (polarity == 1'b0) begin
+-            if (contention && target_buf_empty && grant_active) begin
++            if (target_buf_empty && grant_active) begin
+                 priority_even <= next_prio_on_conflict;
+             end
+         end 
+         else begin
+-            if (contention && target_buf_empty && grant_active) begin
++            if (target_buf_empty && grant_active) begin
+                 priority_odd <= next_prio_on_conflict;
+             end
+         end

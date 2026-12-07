@@ -1,0 +1,79 @@
+--- ../design/router_output_ctrl.v	2026-11-23 22:56:56.707032269 -0800
++++ rtl/B_scan.v	2026-12-06 17:09:21.200091591 -0800
+@@ -58,63 +58,21 @@
+ wire target_buf_empty = (polarity == 1'b0) ? !buf_even_full : !buf_odd_full;          // Check whether the destination buffer for this cycle can accept a packet
+ wire [2:0] current_priority = (polarity == 1'b0) ? priority_even : priority_odd;      // Select current VC priority (0 = A has priority, 1 = B has priority)
+ 
++reg [2:0] scan_ptr;
++always @(posedge clk) begin
++    if (reset) scan_ptr <= 3'd0;
++    else scan_ptr <= (scan_ptr == 3'd4) ? 3'd0 : scan_ptr + 3'd1;
++end
+ always @(*) begin
+-    grant_out_pe    = 1'b0;
+-    grant_out_up = 1'b0;
+-    grant_out_down = 1'b0;
+-    grant_out_right  = 1'b0;
+-    grant_out_left  = 1'b0;
+-
+-    // Only grant when destination buffer has space
++    grant_out_pe = 1'b0; grant_out_up = 1'b0; grant_out_down = 1'b0; grant_out_right = 1'b0; grant_out_left = 1'b0;
+     if (target_buf_empty) begin
+-        case (current_priority)
+-            PRIO_PE: begin
+-                if (req_in_pe) grant_out_pe = 1'b1;
+-                else if (req_in_up) grant_out_up = 1'b1;
+-                else if (req_in_down) grant_out_down = 1'b1;
+-                else if (req_in_right) grant_out_right = 1'b1;
+-                else if (req_in_left) grant_out_left = 1'b1;
+-            end
+-
+-            PRIO_UP: begin
+-                if (req_in_up) grant_out_up = 1'b1;
+-                else if (req_in_down) grant_out_down = 1'b1;
+-                else if (req_in_right) grant_out_right = 1'b1;
+-                else if (req_in_left) grant_out_left = 1'b1;
+-                else if (req_in_pe) grant_out_pe = 1'b1;
+-            end
+-
+-            PRIO_DOWN: begin
+-                if (req_in_down) grant_out_down = 1'b1;
+-                else if (req_in_right) grant_out_right = 1'b1;
+-                else if (req_in_left) grant_out_left = 1'b1;
+-                else if (req_in_pe) grant_out_pe = 1'b1;
+-                else if (req_in_up) grant_out_up = 1'b1;
+-            end
+-
+-            PRIO_RIGHT: begin
+-                if (req_in_right) grant_out_right = 1'b1;
+-                else if (req_in_left) grant_out_left = 1'b1;
+-                else if (req_in_pe) grant_out_pe = 1'b1;
+-                else if (req_in_up) grant_out_up = 1'b1;
+-                else if (req_in_down) grant_out_down = 1'b1;
+-            end
+-
+-            PRIO_LEFT: begin
+-                if (req_in_left) grant_out_left = 1'b1;
+-                else if (req_in_pe) grant_out_pe = 1'b1;
+-                else if (req_in_up) grant_out_up = 1'b1;
+-                else if (req_in_down) grant_out_down = 1'b1;
+-                else if (req_in_right) grant_out_right = 1'b1;
+-            end
+-
+-            default: begin
+-                if (req_in_pe) grant_out_pe = 1'b1;
+-                else if (req_in_up) grant_out_up = 1'b1;
+-                else if (req_in_down) grant_out_down = 1'b1;
+-                else if (req_in_right) grant_out_right = 1'b1;
+-                else if (req_in_left) grant_out_left = 1'b1;
+-            end
++        case (scan_ptr)
++            PRIO_PE:    grant_out_pe    = req_in_pe;
++            PRIO_UP:    grant_out_up    = req_in_up;
++            PRIO_DOWN:  grant_out_down  = req_in_down;
++            PRIO_RIGHT: grant_out_right = req_in_right;
++            PRIO_LEFT:  grant_out_left  = req_in_left;
++            default: ;
+         endcase
+     end
+ end

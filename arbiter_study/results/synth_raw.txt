@@ -1,0 +1,9 @@
+variant period_ns total_cell_area_um2 leaf_cells worst_slack_ns data_arrival_ns
+A_ours 11.0 3707.939234 1375 7.69 3.26
+A_ours 1.2 3869.847739 1451 0.00 1.14
+B_scan 11.0 3501.447239 1283 7.97 2.98
+B_scan 1.2 3728.119137 1380 0.01 1.13
+C_fixed 11.0 3465.311141 1268 8.24 2.71
+C_fixed 1.2 3655.846942 1375 0.00 1.14
+D_rr_always 11.0 3702.307636 1371 7.31 3.64
+D_rr_always 1.2 3752.522734 1411 0.01 1.13

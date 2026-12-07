@@ -1,0 +1,90 @@
+TABLE 1  UNIT-LEVEL ARBITER SWEEP (one output controller, 5 requesters, 20,000 cycles; saturated case 5,000)
+  thr = grants/cycle; lost = cycles with a request waiting, free output buffer, and NO grant; latency in cycles (1 = granted next cycle)
+
+  S1 Left only, 10% load
+  arbiter                     thr   lost | avg latency PE/UP/DN/RT/LF | max latency PE/UP/DN/RT/LF | grants PE/UP/DN/RT/LF | final backlog
+  A ours (priority skip)    0.099      0 | 0.0/0.0/0.0/0.0/1.0        | 0/0/0/0/1                  | 0/0/0/0/1994 | 0,0,0,0,0
+  B naive scan RR           0.099   5428 | 0.0/0.0/0.0/0.0/5.0        | 0/0/0/0/35                 | 0/0/0/0/1994 | 0,0,0,0,0
+  C fixed priority          0.099      0 | 0.0/0.0/0.0/0.0/1.0        | 0/0/0/0/1                  | 0/0/0/0/1994 | 0,0,0,0,0
+  D textbook RR             0.099      0 | 0.0/0.0/0.0/0.0/1.0        | 0/0/0/0/1                  | 0/0/0/0/1994 | 0,0,0,0,0
+
+  S2 Left only, 30% load
+  arbiter                     thr   lost | avg latency PE/UP/DN/RT/LF | max latency PE/UP/DN/RT/LF | grants PE/UP/DN/RT/LF | final backlog
+  A ours (priority skip)    0.300      0 | 0.0/0.0/0.0/0.0/1.0        | 0/0/0/0/1                  | 0/0/0/0/6004 | 0,0,0,0,0
+  B naive scan RR           0.200  15998 | 0.0/0.0/0.0/0.0/3389.0     | 0/0/0/0/6660               | 0/0/0/0/4000 | 0,0,0,0,2004
+  C fixed priority          0.300      0 | 0.0/0.0/0.0/0.0/1.0        | 0/0/0/0/1                  | 0/0/0/0/6004 | 0,0,0,0,0
+  D textbook RR             0.300      0 | 0.0/0.0/0.0/0.0/1.0        | 0/0/0/0/1                  | 0/0/0/0/6004 | 0,0,0,0,0
+
+  S3 PE+Left, 30% each
+  arbiter                     thr   lost | avg latency PE/UP/DN/RT/LF | max latency PE/UP/DN/RT/LF | grants PE/UP/DN/RT/LF | final backlog
+  A ours (priority skip)    0.602      0 | 1.4/0.0/0.0/0.0/1.4        | 7/0/0/0/6                  | 6053/0/0/0/6004 | 1,0,0,0,0
+  B naive scan RR           0.399  12001 | 3413.2/0.0/0.0/0.0/3389.0  | 6717/0/0/0/6660            | 3997/0/0/0/4000 | 2057,0,0,0,2004
+  C fixed priority          0.602      0 | 1.0/0.0/0.0/0.0/1.8        | 1/0/0/0/9                  | 6053/0/0/0/6004 | 1,0,0,0,0
+  D textbook RR             0.602      0 | 1.4/0.0/0.0/0.0/1.4        | 7/0/0/0/7                  | 6053/0/0/0/6004 | 1,0,0,0,0
+
+  S4 Uniform light (10% total)
+  arbiter                     thr   lost | avg latency PE/UP/DN/RT/LF | max latency PE/UP/DN/RT/LF | grants PE/UP/DN/RT/LF | final backlog
+  A ours (priority skip)    0.096      0 | 1.1/1.0/1.1/1.0/1.1        | 3/4/2/2/3                  | 390/408/338/367/419 | 0,0,0,0,0
+  B naive scan RR           0.096   3321 | 3.3/3.1/3.1/3.2/3.2        | 9/10/9/9/9                 | 390/408/338/367/419 | 0,0,0,0,0
+  C fixed priority          0.096      0 | 1.0/1.0/1.1/1.1/1.1        | 1/2/2/3/4                  | 390/408/338/367/419 | 0,0,0,0,0
+  D textbook RR             0.096      0 | 1.1/1.0/1.1/1.0/1.0        | 3/3/3/3/3                  | 390/408/338/367/419 | 0,0,0,0,0
+
+  S5 Uniform 50% total
+  arbiter                     thr   lost | avg latency PE/UP/DN/RT/LF | max latency PE/UP/DN/RT/LF | grants PE/UP/DN/RT/LF | final backlog
+  A ours (priority skip)    0.496      0 | 1.4/1.4/1.4/1.4/1.4        | 10/10/8/7/8                | 2004/2040/1910/1986/1994 | 0,0,1,0,0
+  B naive scan RR           0.496   8214 | 5.1/5.0/4.8/4.9/5.0        | 26/27/20/28/35             | 2003/2040/1910/1986/1994 | 1,0,1,0,0
+  C fixed priority          0.496      0 | 1.0/1.1/1.3/1.6/2.0        | 1/4/7/8/18                 | 2004/2040/1910/1986/1994 | 0,0,1,0,0
+  D textbook RR             0.496      0 | 1.4/1.4/1.4/1.4/1.4        | 9/10/11/7/9                | 2004/2040/1910/1986/1994 | 0,0,1,0,0
+
+  S6 Uniform 95% total
+  arbiter                     thr   lost | avg latency PE/UP/DN/RT/LF | max latency PE/UP/DN/RT/LF | grants PE/UP/DN/RT/LF | final backlog
+  A ours (priority skip)    0.947      0 | 8.2/8.8/8.2/8.1/9.3        | 95/63/64/60/65             | 3784/3850/3767/3761/3796 | 4,2,3,0,1
+  B naive scan RR           0.946   1077 | 29.4/48.7/29.1/32.6/45.7   | 141/201/100/110/173        | 3774/3847/3763/3751/3786 | 14,5,7,10,11
+  C fixed priority          0.947      0 | 1.0/1.3/2.0/4.5/33.9       | 1/6/19/36/197              | 3788/3851/3769/3761/3789 | 0,1,1,0,8
+  D textbook RR             0.947      0 | 8.1/8.8/8.2/8.2/9.3        | 95/63/65/60/66             | 3784/3850/3767/3761/3796 | 4,2,3,0,1
+
+  S7 Hotspot PE 50%, others 10%
+  arbiter                     thr   lost | avg latency PE/UP/DN/RT/LF | max latency PE/UP/DN/RT/LF | grants PE/UP/DN/RT/LF | final backlog
+  A ours (priority skip)    0.896      0 | 5.2/2.4/2.3/2.1/1.9        | 43/11/16/11/16             | 10006/2040/1910/1986/1994 | 1,0,1,0,0
+  B naive scan RR           0.596   8069 | 6062.0/5.0/4.8/4.9/5.0     | 12076/27/20/28/35          | 3999/2040/1910/1986/1994 | 6008,0,1,0,0
+  C fixed priority          0.896      0 | 1.0/2.3/3.5/6.7/17.6       | 1/15/26/59/183             | 10006/2040/1910/1986/1994 | 1,0,1,0,0
+  D textbook RR             0.896      0 | 5.5/1.8/1.8/1.8/1.8        | 43/14/17/11/16             | 10006/2040/1910/1986/1994 | 1,0,1,0,0
+
+  S8 Uniform 50%, downstream ready 50%
+  arbiter                     thr   lost | avg latency PE/UP/DN/RT/LF | max latency PE/UP/DN/RT/LF | grants PE/UP/DN/RT/LF | final backlog
+  A ours (priority skip)    0.490      0 | 53.4/128.1/51.8/79.1/71.1  | 203/406/240/397/278        | 1995/2008/1892/1949/1973 | 9,32,19,37,21
+  B naive scan RR           0.486    456 | 130.6/287.4/95.1/124.3/143.1 | 364/796/394/565/449        | 1981/1973/1900/1929/1955 | 23,67,11,57,39
+  C fixed priority          0.490      0 | 2.2/3.4/5.8/18.9/343.6     | 17/23/55/169/1219          | 2004/2040/1910/1986/1877 | 0,0,1,0,117
+  D textbook RR             0.490      0 | 51.9/129.1/52.0/80.1/70.2  | 195/411/240/397/278        | 1996/2008/1892/1948/1973 | 8,32,19,38,21
+
+  S9 Saturated (all always request)
+  arbiter                     thr   lost | avg latency PE/UP/DN/RT/LF | max latency PE/UP/DN/RT/LF | grants PE/UP/DN/RT/LF | final backlog
+  A ours (priority skip)    0.999      0 | 1997.0/1999.0/2001.0/2003.0/2003.0 | 3993/3995/3997/3999/4001   | 1000/1000/1000/1000/999 | 4000,4000,4000,4000,4001
+  B naive scan RR           0.999      0 | 2001.0/1999.0/2000.0/2001.0/2002.0 | 3997/3997/3998/3999/4000   | 999/1000/1000/1000/1000 | 4001,4000,4000,4000,4000
+  C fixed priority          0.999      0 | 1.0/0.0/0.0/0.0/0.0        | 1/0/0/0/0                  | 4999/0/0/0/0 | 1,5000,5000,5000,5000
+  D textbook RR             0.999      0 | 1997.0/1999.0/2001.0/2003.0/2003.0 | 3993/3995/3997/3999/4001   | 1000/1000/1000/1000/999 | 4000,4000,4000,4000,4001
+
+
+TABLE 2  HARDWARE COST (Design Compiler, FreePDK45 gscl45nm, whole router_output_ctrl incl. 2x64-bit buffers)
+  arbiter                   area@11ns um^2    vs A  cells |  data arrival @1.2ns period (ns)  slack
+  A ours (priority skip)            3707.9   +0.0%   1375 |                             1.14   0.00
+  B naive scan RR                   3501.4   -5.6%   1283 |                             1.13   0.01
+  C fixed priority                  3465.3   -6.5%   1268 |                             1.14   0.00
+  D textbook RR                     3702.3   -0.2%   1371 |                             1.13   0.01
+  chip impact of A vs C: (A-C) x 80 output controllers = 19,410 um^2 = 0.24% of the 8,056,181 um^2 synthesized chip
+
+
+TABLE 3  FULL 16-NODE CHIP, RTL SIMULATION WITH EACH ARBITER (cycles until every node fetched end-of-program: max / mean over 16 nodes)
+  program            A ours (priority skip)            B naive scan RR           C fixed priority              D textbook RR
+  cmp_test                 PASS   57/  57.0           PASS   87/  79.5           PASS   57/  57.0           PASS   57/  57.0
+  r2e_cpu                  PASS   25/  25.0           PASS   25/  25.0           PASS   25/  25.0           PASS   25/  25.0
+  r2f_comm                 PASS  649/ 483.4           PASS  999/ 758.7           PASS  679/ 500.9           PASS  649/ 483.4
+  r2g_addrmap              PASS   20/  20.0           PASS   20/  20.0           PASS   20/  20.0           PASS   20/  20.0
+  r2h_blocking             PASS  158/  18.6           PASS  168/  19.6           PASS  158/  18.6           PASS  158/  18.6
+  r2i_tight                PASS   54/   7.0           PASS   89/  10.1           PASS   54/   7.0           PASS   54/   7.0
+
+
+TABLE 4  WHAT EACH VARIANT CHANGES vs design/router_output_ctrl.v (lines differing)
+  B naive scan RR         : 68 differing lines
+  C fixed priority        : 2 differing lines
+  D textbook RR           : 4 differing lines
